@@ -1,0 +1,23 @@
+---
+import { getEmDashCollection } from "emdash";
+import Base from "../../layouts/Base.astro";
+import Entradas from "../../components/Entradas.astro";
+import { cachear } from "../../cache";
+
+const cursor = Astro.url.searchParams.get("cursor") || undefined;
+const { entries, cacheHint, nextCursor } = await getEmDashCollection("posts", { orderBy: { fecha: "desc" }, limit: 12, cursor });
+cachear(Astro, cacheHint);
+---
+<Base title="Blog" description="Colocación, color, mantenimiento y reformas con baldosa hidráulica.">
+	<header class="portadilla">
+		<h1 class="portadilla__titulo">Cuaderno del taller</h1>
+		<p class="portadilla__texto">Colocación, color, mantenimiento y reformas con baldosa hidráulica.</p>
+	</header>
+	<section class="seccion" style="padding-top:0">
+		<Entradas posts={entries} nivel="h2" />
+		<nav class="paginas" aria-label="Páginas del blog">
+			{cursor && <a href="/blog">Volver al principio</a>}
+			{nextCursor && <a href={`/blog?cursor=${encodeURIComponent(nextCursor)}`}>Entradas anteriores</a>}
+		</nav>
+	</section>
+</Base>

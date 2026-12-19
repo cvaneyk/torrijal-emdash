@@ -1,0 +1,105 @@
+/* Torrijal. El mismo archivo sirve para EmDash y para WordPress + Bricks. */
+@font-face{font-family:"Alegreya Sans";src:url(/fonts/alegreya-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(/fonts/alegreya-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(/fonts/alegreya-sans-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{--cemento:#e3e8e5;--cal:#f6f8f6;--tinta:#1c3330;--verde:#1f5a4c;--mostaza:#dfa32e;--anil:#2b4c8c;--junta:#b9c3be;--suave:#47605a;
+--t:calc(100vw / 12);--lado:max(1.25rem,calc((100vw - 75rem) / 2));--hueco:clamp(4rem,9vw,8rem)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cal);color:var(--tinta);font:400 clamp(1.125rem,1.05rem + .3vw,1.25rem)/1.5 "Alegreya Sans",sans-serif}
+h1,h2,h3,p,ul,ol,dl,dd,blockquote,figure{margin:0;padding:0}
+h1,h2,h3{font-weight:800;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.4rem,1.5rem + 3.7vw,5rem)}
+h2{font-size:clamp(2rem,1.5rem + 2vw,3.25rem)}
+h3{font-size:clamp(1.35rem,1.2rem + .5vw,1.6rem);line-height:1.15}
+p{text-wrap:pretty}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--verde);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--anil)}
+:focus-visible{outline:3px solid var(--anil);outline-offset:3px}
+.boton{display:inline-block;padding:.8em 1.3em;background:var(--verde);color:#fff;font-weight:700;text-decoration:none;line-height:1.2}
+.boton:hover{background:var(--tinta);color:#fff}
+.saltar{position:absolute;left:-999px}.saltar:focus{left:1rem;top:1rem;z-index:9;background:#fff;padding:.5rem 1rem}
+
+.cabecera{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem var(--lado)}
+.cabecera__marca{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;color:var(--tinta);text-decoration:none}
+.cabecera__menu{display:flex;gap:clamp(.9rem,3vw,2.25rem);list-style:none}
+.cabecera__enlace{display:block;padding:.6rem 0;color:var(--tinta);font-weight:700;text-decoration:none}
+.cabecera__enlace:hover{text-decoration:underline}
+
+/* El suelo mide 12 baldosas de ancho y el texto ocupa un hueco de baldosas enteras. */
+.suelo{position:relative;overflow:hidden;height:calc(var(--t) * 6)}
+.suelo__imagen{width:calc(var(--t) * 12);max-width:none;height:auto}
+.suelo__hueco{position:absolute;left:var(--t);top:var(--t);width:calc(var(--t) * 7);height:calc(var(--t) * 4);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(1rem,1.6vw,1.9rem);padding:0 calc(var(--t) * .5);background:var(--cemento)}
+.suelo__titulo{font-size:clamp(2.4rem,4.5vw,6rem)}
+.suelo__texto{max-width:34em;font-size:clamp(1.125rem,1.55vw,1.7rem)}
+
+.seccion{padding:var(--hueco) var(--lado)}
+.seccion--cemento{background:var(--cemento)}
+.seccion__cabeza{display:grid;gap:.8rem;max-width:40rem;margin-bottom:clamp(2rem,4vw,3.5rem)}
+.seccion__texto{color:var(--suave)}
+
+.modelos{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem 2px;list-style:none}
+.modelo__imagen{width:100%;aspect-ratio:1;object-fit:cover}
+.modelo__nombre{margin-top:1rem}
+.modelo__detalle{max-width:17em;color:var(--suave);line-height:1.35}
+
+.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;list-style:none;counter-reset:paso}
+.paso{counter-increment:paso;padding-top:1.1rem;border-top:6px solid var(--verde)}
+.paso:nth-child(2){border-color:var(--anil)}.paso:nth-child(3){border-color:#7fa3b3}.paso:nth-child(4){border-color:var(--mostaza)}
+.paso__nombre::before{content:counter(paso) ". "}
+.paso__texto{margin-top:.4rem;color:var(--suave)}
+
+.sala__imagen{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 80%}
+.sala__cuerpo{display:grid;grid-template-columns:1fr 1fr;gap:2rem clamp(2rem,6vw,6rem);padding:clamp(2.5rem,5vw,4.5rem) var(--lado) var(--hueco)}
+.sala__texto{margin-top:1rem;max-width:32em}
+.datos{align-self:start}
+.datos__fila{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--junta)}
+.datos__valor{font-weight:700;text-align:right}
+
+.entradas{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem 1.75rem;list-style:none}
+.entrada{position:relative}
+.entrada__imagen{width:100%;aspect-ratio:4/3;object-fit:cover}
+.entrada__titulo{margin-top:1rem;font-size:clamp(1.35rem,1.2rem + .5vw,1.6rem);line-height:1.15}
+.entrada__enlace{color:inherit;text-decoration:none}
+.entrada__enlace::after{content:"";position:absolute;inset:0}
+.entrada:hover .entrada__enlace{text-decoration:underline}
+.entrada__extracto{margin-top:.4rem;color:var(--suave);line-height:1.4}
+.entradas__mas{margin-top:2.5rem}
+.paginas{display:flex;gap:1.5rem;margin-top:3.5rem;font-weight:700}
+
+.cierre{display:grid;justify-items:start;gap:1.1rem;padding:var(--hueco) var(--lado);background:var(--verde);color:#fff}
+.cierre__texto{max-width:34em}
+.cierre__boton{background:var(--mostaza);color:var(--tinta)}
+.cierre__boton:hover{background:#fff;color:var(--tinta)}
+.pie{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;padding:2rem var(--lado);background:var(--tinta);color:#dbe5e1}
+
+.portadilla{display:grid;gap:1rem;max-width:calc(52rem + var(--lado));padding:clamp(2.5rem,6vw,5rem) var(--lado) clamp(2rem,4vw,3.5rem)}
+.portadilla__titulo{font-size:clamp(2.3rem,1.5rem + 3vw,4.25rem)}
+.portadilla__texto{color:var(--suave);max-width:36em}
+.articulo__imagen{width:calc(100% - 2 * var(--lado));margin-inline:auto;aspect-ratio:2/1;object-fit:cover}
+.prosa{max-width:calc(40rem + 2 * var(--lado));padding:clamp(2rem,4vw,3.5rem) var(--lado) var(--hueco)}
+.prosa>*+*{margin-top:1.1em}
+.prosa h2{margin-top:1.6em;font-size:clamp(1.6rem,1.4rem + .9vw,2.1rem)}
+.prosa ul{padding-left:1.2em}
+.prosa li+li{margin-top:.3em}
+.prosa li::marker{color:var(--mostaza)}
+.prosa blockquote{font-size:1.35em;font-weight:700;line-height:1.25;color:var(--verde)}
+.contacto{display:grid;grid-template-columns:1fr 1fr;gap:3rem clamp(2rem,6vw,6rem);padding:0 var(--lado) var(--hueco)}
+.contacto .prosa{padding:0}
+.contacto .prosa>h2:first-child{margin-top:0}
+
+@media (max-width:1100px){:root{--t:calc(100vw / 8)}.suelo{height:calc(var(--t) * 7)}.suelo__hueco{width:calc(var(--t) * 6);height:calc(var(--t) * 5)}.suelo__titulo{font-size:clamp(2.2rem,5.6vw,3.8rem)}}
+@media (max-width:800px){
+:root{--t:calc(100vw / 5)}
+.suelo{height:auto;display:flex;flex-direction:column}
+.suelo__imagen{height:calc(var(--t) * 3);object-fit:cover;object-position:0 0}
+.suelo__hueco{position:static;width:auto;height:auto;padding:2rem var(--lado) 2.75rem}
+.suelo__titulo{font-size:clamp(2.3rem,10.4vw,3.6rem)}
+.modelos,.pasos,.entradas{grid-template-columns:1fr 1fr}
+.sala__cuerpo,.contacto{grid-template-columns:1fr}
+.sala__imagen{aspect-ratio:4/3}
+.modelo__detalle{padding-right:.75rem;font-size:1rem}
+.articulo__imagen{width:100%;aspect-ratio:4/3}}
+@media (max-width:560px){.entradas{grid-template-columns:1fr}.pasos{grid-template-columns:1fr;gap:1.5rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

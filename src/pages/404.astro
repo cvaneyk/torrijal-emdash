@@ -1,0 +1,7 @@
+---
+import Base from "../layouts/Base.astro";
+Astro.response.status = 404;
+---
+<Base title="Página no encontrada">
+	<header class="portadilla"><h1 class="portadilla__titulo">Esta página no existe</h1><p class="portadilla__texto">Puede que la dirección haya cambiado. <a href="/">Ir a la portada</a></p></header>
+</Base>

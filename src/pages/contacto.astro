@@ -1,0 +1,23 @@
+---
+import { getEmDashEntry } from "emdash";
+import { PortableText } from "emdash/ui";
+import Base from "../layouts/Base.astro";
+import { cachear } from "../cache";
+
+const { entry, cacheHint } = await getEmDashEntry("pages", "contacto");
+if (!entry) return Astro.rewrite("/404");
+cachear(Astro, cacheHint);
+const d = entry.data as any;
+---
+<Base title="Contacto" description={d.intro} content={{ collection: "pages", id: d.id, slug: "contacto" }}>
+	<header class="portadilla">
+		<h1 class="portadilla__titulo">{d.title}</h1>
+		<p class="portadilla__texto">{d.intro}</p>
+	</header>
+	<div class="contacto">
+		<div class="prosa"><PortableText value={d.content} /></div>
+		<dl class="datos">
+			{d.datos?.map((x: any) => <div class="datos__fila"><dt>{x.dato}</dt><dd class="datos__valor">{x.valor}</dd></div>)}
+		</dl>
+	</div>
+</Base>

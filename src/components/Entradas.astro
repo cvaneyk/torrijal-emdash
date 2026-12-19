@@ -1,0 +1,13 @@
+---
+import { Image } from "emdash/ui";
+const { posts, nivel: Nivel = "h3" } = Astro.props;
+---
+<ul class="entradas">
+	{posts.map((p: any) => (
+		<li class="entrada">
+			<Image image={p.data.featured_image} class="entrada__imagen" sizes="(max-width:560px) 100vw, (max-width:800px) 50vw, 380px" />
+			<Nivel class="entrada__titulo"><a class="entrada__enlace" href={`/blog/${p.id}`}>{p.data.title}</a></Nivel>
+			<p class="entrada__extracto">{p.data.excerpt}</p>
+		</li>
+	))}
+</ul>
